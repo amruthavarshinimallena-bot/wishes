@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Big Cake — Crackers & Love</title>
+  <style>
+    :root{
+      --bg1:#081226; --bg2:#0f2a45;
+      --spark1:#ffd166; --spark2:#ff7ab6; --spark3:#8be9ff; --spark4:#a8ffb0;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Segoe UI, Roboto, Arial, sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:#fff}
+    .stage{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* burst / crackers container */
+    .burst-area{position:absolute;inset:0;pointer-events:none;z-index:2}
+
+    .spark{
+      position:absolute;
+      width:8px;height:8px;border-radius:50%;
+      filter:drop-shadow(0 0 8px rgba(255,255,255,.25));
+      opacity:0.95;
+      transform-origin:center;
+      animation:crackMove 850ms cubic-bezier(.15,.9,.3,1) forwards;
+    }
+    @keyframes crackMove{
+      from{ transform: translate(0,0) scale(.2); opacity:1 }
+      to  { transform: translate(var(--dx,0), var(--dy,0)) scale(1.05); opacity:0 }
+    }
+
+    /* love symbols floating upward */
+    .love-area{position:absolute;inset:0;pointer-events:none;z-index:1}
+    .love {
+      position:absolute;
+      font-size:28px;
+      opacity:0;
+      transform:translateY(0) scale(.8);
+      animation:floatUp 8s linear forwards;
+      text-shadow:0 6px 14px rgba(0,0,0,.45);
+      will-change: transform, opacity;
+    }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(0) scale(.85); }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-130vh) scale(1.05); }
+    }
+
+    /* optional confetti */
+    .confetti{ position:absolute; width:10px; height:14px; border-radius:2px; opacity:0.95; animation:fall linear forwards; z-index:0 }
+    @keyframes fall{ to{ transform: translateY(120vh) rotateZ(360deg); opacity:0 } }
+
+    /* center cake image */
+    .cake-wrap{ z-index:3; display:flex;flex-direction:column;align-items:center; gap:12px; padding:20px }
+    .cake-img{
+      width:min(68vw,760px);
+      max-height:82vh;
+      object-fit:contain;
+      border-radius:18px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 6px 20px rgba(0,0,0,.35);
+      transition: transform .18s ease;
+      cursor:pointer;
+      background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+      border: 6px solid rgba(255,255,255,0.02);
+    }
+    .cake-img:active{ transform: scale(.98) }
+
+    .title{ font-size: clamp(18px,2.8vw,26px); color:#ffeecd; text-align:center; margin:0 }
+    .subtitle{ color:#ffdede; opacity:.9; margin:0; font-size:14px; text-align:center }
+
+    @media (max-width:520px){
+      .cake-img{ width:92vw; border-radius:12px }
+      .title{ font-size:18px }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="burst-area" id="burstArea" aria-hidden="true"></div>
+    <div class="love-area" id="loveArea" aria-hidden="true"></div>
+
+    <div class="cake-wrap" role="main" aria-label="Birthday cake">
+      <h1 class="title"> 💝 cake for you! 🤩</h1>
+      <br> <h2> ..BIRTHDAY GIRL..</h2>
+      <h2 style="color:white" id="passedName"> once again happy birthday my</h2>
+    
+      <!-- Replace this src with your large cake image file -->
+      <img src="images.jpg" alt="Big birthday cake" class="cake-img" id="cakeImg">
+    </div>
+  </div>
+  <script>
+    // continuous cracker bursts
+    (function continuousCrackers(){
+      const burstRoot = document.getElementById('burstArea');
+      const colors = ['var(--spark1)','var(--spark2)','var(--spark3)','var(--spark4)'];
+
+      function spawnBurst(cxPercent = 50, cyPercent = 45){
+        for(let i=0;i<18;i++){
+          const s = document.createElement('div');
+          s.className = 'spark';
+          s.style.background = colors[i % colors.length];
+          const angle = Math.random()*Math.PI*2;
+          const dist = 60 + Math.random()*200;
+          s.style.setProperty('--dx', Math.cos(angle)*dist + 'px');
+          s.style.setProperty('--dy', Math.sin(angle)*dist + 'px');
+          s.style.left = cxPercent + '%';
+          s.style.top = cyPercent + '%';
+          s.style.animationDuration = (650 + Math.random()*600) + 'ms';
+          burstRoot.appendChild(s);
+          setTimeout(()=> s.remove(), 1600);
+        }
+      }
+
+      spawnBurst(50,45);
+      setInterval(()=> {
+        const cx = 48 + (Math.random()-0.5)*12;
+        const cy = 38 + (Math.random()-0.5)*14;
+        spawnBurst(cx, cy);
+      }, 800);
+    })();
+
+    // floating love symbols that rise continuously
+    (function floatingHearts(){
+      const loveRoot = document.getElementById('loveArea');
+      const hearts = ['💖','❤️','💕','💘','💝','💗'];
+      function spawnHeart(){
+        const el = document.createElement('div');
+        el.className = 'love';
+        el.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+        // random horizontal position across viewport
+        el.style.left = (5 + Math.random()*90) + 'vw';
+        // random size
+        const size = 18 + Math.random()*36;
+        el.style.fontSize = size + 'px';
+        // random duration so they don't sync
+        const dur = 6 + Math.random()*8;
+        el.style.animationDuration = dur + 's';
+        // slight horizontal drift using CSS transform via a minor rotate in keyframes would be possible,
+        // we mimic drift by adding a random translateX via inline transform delta using CSS animation timing
+        const drift = (Math.random()-0.5) * 12; // vw
+        el.style.setProperty('--drift', drift + 'px');
+        // set initial vertical position near bottom so they float up
+        el.style.top = (90 + Math.random()*10) + 'vh';
+        loveRoot.appendChild(el);
+        // remove when animation ends
+        el.addEventListener('animationend', ()=> el.remove(), { once:true });
+      }
+
+      // spawn periodically and at different intervals
+      spawnHeart();
+      let heartInterval = setInterval(spawnHeart, 800);
+      // occasional faster bursts of hearts
+      setInterval(()=> {
+        for(let i=0;i<4;i++){
+          setTimeout(spawnHeart, i*120);
+        }
+      }, 5000);
+    })();
+
+    // soft confetti (occasional)
+    (function softConfetti(){
+      const root = document.getElementById('burstArea');
+      const cols = ['#ffd166','#ff9aa2','#9ee493','#9ae6ff','#ffd1ff'];
+      function emitBatch(){
+        for(let i=0;i<8;i++){
+          const c = document.createElement('div');
+          c.className = 'confetti';
+          c.style.left = (Math.random()*100) + 'vw';
+          c.style.top = (-20 - Math.random()*40) + 'vh';
+          c.style.background = cols[i % cols.length];
+          c.style.animationDuration = (5 + Math.random()*6) + 's';
+          c.style.animationDelay = (Math.random()*0.8) + 's';
+          c.style.transform = `rotate(${Math.random()*360}deg)`;
+          root.appendChild(c);
+          setTimeout(()=> c.remove(), 14000 + Math.random()*6000);
+        }
+      }
+      setInterval(emitBatch, 7000);
+    })();
+
+    // cake click — stronger burst on click
+    (function cakeClickBurst(){
+      const cake = document.getElementById('cakeImg');
+      const burstRoot = document.getElementById('burstArea');
+      cake.addEventListener('click', ()=> {
+        const rect = cake.getBoundingClientRect();
+        const cx = ((rect.left + rect.right)/2) / window.innerWidth * 100;
+        const cy = ((rect.top + rect.bottom)/2) / window.innerHeight * 100;
+        for(let i=0;i<40;i++){
+          const s = document.createElement('div');
+          s.className = 'spark';
+          const colors = ['#fff1a8','#ffd1f0','#ffb2b2','#b2f0ff','#a8ffb0'];
+          s.style.background = colors[i % colors.length];
+          const angle = Math.random()*Math.PI*2;
+          const dist = 80 + Math.random()*260;
+          s.style.setProperty('--dx', Math.cos(angle)*dist + 'px');
+          s.style.setProperty('--dy', Math.sin(angle)*dist + 'px');
+          s.style.left = cx + '%';
+          s.style.top = cy + '%';
+          s.style.animationDuration = (500 + Math.random()*700) + 'ms';
+          burstRoot.appendChild(s);
+          setTimeout(()=> s.remove(), 1600);
+        }
+        // also spawn a few hearts near cake
+        const loveRoot = document.getElementById('loveArea');
+        const hearts = ['💖','❤️','💕','💘','💝','💗'];
+        for(let i=0;i<8;i++){
+          const el = document.createElement('div');
+          el.className = 'love';
+          el.textContent = hearts[i % hearts.length];
+          el.style.left = (cx + (Math.random()-0.5)*10) + '%';
+          el.style.fontSize = (22 + Math.random()*36) + 'px';
+          el.style.top = (cy + (Math.random()-0.5)*6) + '%';
+          el.style.animationDuration = (4 + Math.random()*6) + 's';
+          loveRoot.appendChild(el);
+          el.addEventListener('animationend', ()=> el.remove(), { once:true });
+        }
+      });
+    })();
+ (function showPassedName(){
+      const params = new URLSearchParams(window.location.search);
+      const nick = params.get('name'); // URLSearchParams returns decoded string
+      const el = document.getElementById('passedName');
+      if (el) el.textContent = nick ? nick : ' once again happy birthday Birthday Girl';
+    })(); 
+  </script>
+</body>
+</html>

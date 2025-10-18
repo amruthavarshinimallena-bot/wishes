@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Memories</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      background: linear-gradient(135deg, #ffe066 0%, #ffd6e0 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+    .bg-anim {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .symbol {
+      position: absolute;
+      font-size: 2.5rem;
+      opacity: 0.7;
+      animation: floatUp 8s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(1); opacity: 0;}
+      10% { opacity: 1;}
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0;}
+    }
+    h2 {
+      color: #ffb300;
+      font-size: 2.2rem;
+      margin: 2.5rem 0 1rem 0;
+      letter-spacing: 2px;
+      text-align: center;
+      z-index: 1;
+      position: relative;
+    }
+    .nickname-display {
+      text-align: center;
+      color: #d14b00;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1.6rem;
+      z-index: 1;
+      position: relative;
+      letter-spacing: 1px;
+    }
+    .memories-gallery {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+      margin: 0 auto;
+      max-width: 400px;
+      min-height: 800px;
+      padding: 2rem 1rem;
+      z-index: 1;
+      position: relative;
+    }
+    .memories-gallery img {
+      width: 320px;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 1.2rem;
+      box-shadow: 0 0 10px #ffe066;
+      background: #fff;
+      opacity: 0;
+      transform: scale(0.8);
+      animation: fadeInStep 1s forwards;
+    }
+    .memories-gallery img:hover {
+      transform: scale(1.08) rotate(-2deg);
+      box-shadow: 0 0 20px #ffb300;
+    }
+    .memories-gallery img:nth-child(1) { animation-delay: 0.2s; }
+    .memories-gallery img:nth-child(2) { animation-delay: 0.6s; }
+    .memories-gallery img:nth-child(3) { animation-delay: 1.0s; }
+    .memories-gallery img:nth-child(4) { animation-delay: 1.4s; }
+    .memories-gallery img:nth-child(5) { animation-delay: 1.8s; }
+    @keyframes fadeInStep {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    .back-btn {
+      background: #ffb300;
+      color: #fff;
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 0.7rem;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background 0.3s;
+      box-shadow:rgb(36, 36, 35) 0px 10px 20px -10px;
+      margin: 2rem auto 0 auto;
+      display: block;
+      z-index: 1;
+      position: relative;
+    }
+    .back-btn:hover {
+      background: #0e0d0d;
+      color: #e4b74f;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-anim" id="bgAnim"></div>
+  <h2 STYLE="COLOR:BLACK">SURPRISE...😄</h2>
+
+  <!-- show the name passed from index.html -->
+  <div class="nickname-display">
+    Dear <span id="passedName">friend</span> 🎉
+  </div>
+
+  <div class="memories-gallery">
+    <img src="image1.jpg" alt="Memory 1" />
+    <img src="image2.jpg" alt="Memory 2" />
+    <img src="image3.jpg" alt="Memory 3" />
+    <img src="image4.jpg" alt="Memory 4" />
+  </div>
+
+  <!-- cut cake button: navigates to cake.html and passes name -->
+   <H2 style="color:black"> superrr... kada 😆 em bayapadaku jelly 
+    <br>just for fun
+   </H2>
+  <button id="cutCakeBtn" class="back-btn">😄 DO YOU WANT TO CUT CAKE? 😆</button>
+
+  <script>
+    // animated background with smiley symbols
+    const symbols = ['😊','😄','😁','😃','😆','🥰','😍','😎','🤩','😘'];
+    const bgAnim = document.getElementById('bgAnim');
+    for (let i = 0; i < 40; i++) {
+      const el = document.createElement('span');
+      el.className = 'symbol';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.top = Math.random() * 100 + 'vh';
+      el.style.fontSize = (28 + Math.random() * 36) + 'px';
+      el.style.animationDuration = (6 + Math.random() * 6) + 's';
+      el.style.animationDelay = (Math.random() * 8) + 's';
+      bgAnim.appendChild(el);
+    }
+
+    // read "name" query parameter and show it
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name') || '';
+    const passedEl = document.getElementById('passedName');
+    if (passedEl) passedEl.textContent = name || 'friend';
+
+    // navigate to cake.html when user clicks the cut-cake button (pass name)
+    const cutCakeBtn = document.getElementById('cutCakeBtn');
+    if (cutCakeBtn) {
+      cutCakeBtn.addEventListener('click', () => {
+        const target = 'cake.html' + (name ? ('?name=' + encodeURIComponent(name)) : '');
+        window.location.href = target;
+      });
+    }
+  </script>
+</body>
+</html>

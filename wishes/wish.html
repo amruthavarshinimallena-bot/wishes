@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Birthday Wishes</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      background: linear-gradient(135deg, #ff69b4 0%, #ffd6e0 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+    .bg-anim {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .symbol {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.8;
+      animation: floatUp 7s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(1); opacity: 0;}
+      10% { opacity: 1;}
+      100% { transform: translateY(-10vh) scale(1.3); opacity: 0;}
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 5vh auto 0 auto;
+      background: #fff0f6;
+      border-radius: 1.5rem;
+      box-shadow: 0 0 30px #ff69b4;
+      padding: 2.5rem 3rem;
+      text-align: center;
+    }
+    .nav-btns {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: #ff69b4;
+      color: #fff;
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 0.7rem;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background 0.3s;
+      box-shadow:rgb(223, 86, 138) 0px 10px 20px -10px;
+      margin-bottom: 0.5rem;
+    }
+    .nav-btn.active, .nav-btn:hover {
+      background: #e4d5d5;
+      color: #f562d0;
+    }
+    .section {
+      display: none;
+      animation: fadeIn 0.7s;
+    }
+    .section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .nickname-box {
+      background: #ffd6e0;
+      border-radius: 2rem;
+      box-shadow: 0 0 20px #ff69b4;
+      padding: 2.5rem 0;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 150px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: popIn 1s;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0;}
+      80% { transform: scale(1.1); opacity: 1;}
+      100% { transform: scale(1); opacity: 1;}
+    }
+    .nickname {
+      color: #eb67b8;
+      font-size: 3.2rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px #ff69b4;
+      margin-bottom: 0.5rem;
+    }
+    .heart {
+      font-size: 2.5rem;
+      animation: pulse 1.2s infinite;
+      margin-bottom: 1rem;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1);}
+      50% { transform: scale(1.2);}
+    }
+    .memories-gallery-box {
+      background: #fff;
+      border-radius: 1.5rem;
+      box-shadow: 0 0 20px #ff69b4;
+      padding: 2rem;
+      margin-top: 1rem;
+      animation: memoriesAnim 2s infinite alternate;
+    }
+    @keyframes memoriesAnim {
+      0% { box-shadow: 0 0 20px #ff69b4; }
+      100% { box-shadow: 0 0 40px #eb67b8; }
+    }
+    .memories-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 1rem;
+      min-height: 180px;
+    }
+    .memories-gallery img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 1.2rem;
+      box-shadow: 0 0 10px #ff69b4;
+      background: #fff;
+      transition: transform 0.3s;
+    }
+    .memories-gallery img:hover {
+      transform: scale(1.07) rotate(-2deg);
+      box-shadow: 0 0 20px #eb67b8;
+    }
+    .nicknames-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    .nicknames-list span {
+      background: #ffd6e0;
+      color: #eb67b8;
+      padding: 0.7rem 1.3rem;
+      border-radius: 1rem;
+      font-size: 1.3rem;
+      box-shadow: 0 0 8px #131212;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .back-btn {
+      background: #ff69b4;
+      color: #fff;
+      border: none;
+      padding: 0.9rem 2.5rem;
+      border-radius: 0.7rem;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background 0.3s;
+      box-shadow:rgb(223, 86, 138) 0px 10px 20px -10px;
+      margin-top: 2rem;
+    }
+    .back-btn:hover {
+      background: #e4d5d5;
+      color: #f562d0;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-anim" id="bgAnim"></div>
+  <div class="container">
+    <div class="nickname-box">
+      <div class="heart">💖</div>
+      <div class="nickname" id="nickname"></div>
+      <div style="color:#f85fac;font-size:1.2rem;">
+      
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="nav-btn active" data-section="wishes">Birthday Wishes</button>
+      <button class="nav-btn" data-section="memories">Our Memories</button>
+      <button class="nav-btn" data-section="nicknames">Your Nick Names</button>
+    </div>
+    <div id="wishes" class="section active">
+      <div class="heart">🎂💖🎈</div>
+      <div style="color:#0e0d0d;font-size:1.5rem;">
+        Dear <span id="nickname2"></span>,<br>
+        Happy Birthday to my dear chelli 💝<br>
+        ilanti birthdays nuv jarupukovali malli malli 😜<br>
+        nee kosam oka cake konnanu chudu velli..<br>
+        nuv eppudu navvuthu mamlini irritate chesthu undali 
+        nenu kuda ninnu irritate chestha le em feel avvaku 😆<br>
+        okk my dear balli go and enjoy ur day 😍<br>
+        finally... happy birthday once again...<br>
+        love u so much...💖💖💖        
+      </div>
+    </div>
+    <div id="memories" class="section">
+      <div class="heart">💝</div>
+      <h2 style="color:#eb67b8;">Our Memories</h2>
+      <div class="memories-gallery-box">
+        <div class="memories-gallery">
+          <!-- Replace src with your personal images -->
+          <img src="img1.jpg" alt="Memory 1" />
+          <img src="img2.jpg" alt="Memory 2" />
+          <img src="img3.jpg" alt="Memory 3" />
+          <img src="img4.jpg" alt="Memory 4" />
+          <img src="img5.jpg" alt="Memory 5" />
+          <img src="img6.jpg" alt="Memory 6" />
+          <img src="img7.jpg" alt="Memory 7" />
+          <img src="img8.jpg" alt="Memory 8" />
+          <!-- Add more images as needed -->
+        </div>
+
+      </div>
+    </div>
+    <div id="nicknames" class="section">
+      <div class="heart">😍</div>
+      <h2 style="color:#eb67b8;">Your Nick Names</h2>
+      <div class="nicknames-list" id="nicknamesList">
+        <!-- Nicknames will be shown here -->
+      </div>
+      <div style="margin-top:1rem;color:#eb67b8;">These are the sweet names I call you!</div>
+    </div>
+    <h3 class="">  👇 click here for surprise in next page   😍<BR>
+                    SMALL SUGGESTION TO U ! DONT FEEL FEAR AKKADA UNNADI KUDA NUVVE
+    </h3>
+    <button id="surpriseBtn" class="back-btn">YOUR SURPRISE 😜</button>
+  </div>
+  <script>
+    // Animated background symbols
+    const symbols = ['🎈','🎂','💖','🎉','🍰','💝','🎁','🥳','🍦','🍭'];
+    const bgAnim = document.getElementById('bgAnim');
+    for(let i=0; i<30; i++) {
+      const el = document.createElement('span');
+      el.className = 'symbol';
+      el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+      el.style.left = Math.random()*100 + 'vw';
+      el.style.fontSize = (24 + Math.random()*36) + 'px';
+      el.style.animationDuration = (5 + Math.random()*5) + 's';
+      el.style.animationDelay = (Math.random()*5) + 's';
+      bgAnim.appendChild(el);
+    }
+
+    // Section navigation
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('.section');
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        navBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        sections.forEach(sec => sec.classList.remove('active'));
+        document.getElementById(btn.dataset.section).classList.add('active');
+      });
+    });
+
+    // Get nickname from URL
+    function getQueryParam(param) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param);
+    }
+    const nickname = getQueryParam('name') || 'Birthday Girl';
+    const nickEl = document.getElementById('nickname');
+    const nick2El = document.getElementById('nickname2');
+    if (nickEl) nickEl.textContent = nickname;
+    if (nick2El) nick2El.textContent = nickname;
+
+    // Nicknames list (add your nicknames here)
+    const nicknames = [
+      nickname,
+      "JELLY",
+      "PANDI",
+      "MY DEAR DOG",
+      "MY DEAR DONKEY",
+      "MY DEAR MONKEY",
+      "LOVE"
+    ];
+    const nicknamesList = document.getElementById('nicknamesList');
+    if (nicknamesList) {
+      nicknames.forEach(nick => {
+        const span = document.createElement('span');
+        span.textContent = nick;
+        nicknamesList.appendChild(span);
+      });
+    }
+
+    // surprise button -> open ur surprise.html and pass name as query param
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    if (surpriseBtn) {
+      surpriseBtn.addEventListener('click', () => {
+        const target = 'ur surprise.html?name=' + encodeURIComponent(nickname || '');
+        window.location.href = target;
+      });
+    }
+  </script>
+</body>
+</html>
